@@ -16,6 +16,8 @@ const consent = document.querySelector("#photo-consent");
 const publishButton = document.querySelector("#publish-button");
 const drop = document.querySelector("#upload-drop");
 const caption = document.querySelector("#photo-caption");
+const captionCount = document.querySelector("#caption-count");
+const captionLimit = 100;
 const grid = document.querySelector("#photo-grid");
 const empty = document.querySelector("#wall-empty");
 const count = document.querySelector("#photo-count");
@@ -29,6 +31,10 @@ const supabaseClient = window.supabase?.createClient(
 
 function updateButton() {
   publishButton.disabled = !(selectedFile && consent.checked);
+}
+
+function updateCaptionCount() {
+  captionCount.textContent = `${caption.value.length} / ${captionLimit} characters`;
 }
 
 function showMessage(message, kind = "") {
@@ -122,6 +128,7 @@ input.addEventListener("change", () => {
   updateButton();
 });
 
+caption.addEventListener("input", updateCaptionCount);
 consent.addEventListener("change", updateButton);
 
 form.addEventListener("submit", async event => {
@@ -134,7 +141,7 @@ form.addEventListener("submit", async event => {
 
   const extension = safeImageExtension(selectedFile);
   const storagePath = `${crypto.randomUUID()}.${extension}`;
-  const photoCaption = caption.value.trim().slice(0, 100);
+  const photoCaption = caption.value.trim().slice(0, captionLimit);
   const { error: uploadError } = await supabaseClient.storage
     .from(SITE_CONFIG.photoBucket)
     .upload(storagePath, selectedFile, {
@@ -165,6 +172,7 @@ form.addEventListener("submit", async event => {
   input.value = "";
   selectedFile = null;
   caption.value = "";
+  updateCaptionCount();
   consent.checked = false;
   drop.style.backgroundImage = "";
   drop.classList.remove("has-preview");
@@ -175,4 +183,5 @@ form.addEventListener("submit", async event => {
   updateButton();
 });
 
+updateCaptionCount();
 loadGallery();
