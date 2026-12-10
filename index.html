@@ -89,7 +89,8 @@
           </label>
           <div class="upload-fields">
             <label class="field-label" for="photo-caption">A few words about your moment <span>(optional)</span></label>
-            <input class="caption-input" id="photo-caption" name="caption" type="text" maxlength="100" placeholder="e.g. Our Saturday park clean-up" />
+            <input class="caption-input" id="photo-caption" name="caption" type="text" maxlength="100" aria-describedby="caption-count" placeholder="e.g. Our Saturday park clean-up" />
+            <small class="caption-count" id="caption-count">0 / 100 characters</small>
             <label class="consent"><input id="photo-consent" type="checkbox" /><span class="checkmark" aria-hidden="true"></span><span>I have permission to share this photo, and everyone pictured is happy for it to appear here.</span></label>
             <button class="button button-dark submit-photo" id="publish-button" type="submit" disabled>Add to the photo wall <span aria-hidden="true">↗</span></button>
             <p class="privacy-note">Photos and captions are public once shared. Please post only images you have permission to share. We are not responsible for the images published below.</p>
